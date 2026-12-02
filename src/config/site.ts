@@ -12,6 +12,10 @@ export const siteConfig = {
   // Public contact email shown on the site and used by the contact form.
   // Leave empty to hide email links (the form then points visitors to LinkedIn).
   email: "",
+  // Phone shown on the site (display form) and its WhatsApp chat link.
+  phone: "+972 54-732-3490",
+  phoneHref: "tel:+972547323490",
+  whatsapp: "https://wa.me/972547323490",
   location: "Holon, Israel — working remotely worldwide",
   availability: "Open to remote projects worldwide",
   languages: "English, Hebrew, Russian",

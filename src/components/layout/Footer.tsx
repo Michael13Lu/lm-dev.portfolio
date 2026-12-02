@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { navItems } from "@/data/navigation";
 
@@ -29,6 +29,7 @@ export function Footer() {
               {[
                 { icon: Github, href: siteConfig.socials.github, label: "GitHub" },
                 { icon: Linkedin, href: siteConfig.socials.linkedin, label: "LinkedIn" },
+                { icon: MessageCircle, href: siteConfig.whatsapp, label: "WhatsApp" },
                 { icon: Mail, href: siteConfig.email ? `mailto:${siteConfig.email}` : "", label: "Email" },
               ]
                 .filter(({ href }) => href)
@@ -78,6 +79,17 @@ export function Footer() {
                   className="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   {siteConfig.email || "Message me on LinkedIn"}
+                  <ArrowUpRight size={12} className="opacity-60" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
+                >
+                  WhatsApp {siteConfig.phone}
                   <ArrowUpRight size={12} className="opacity-60" />
                 </a>
               </li>

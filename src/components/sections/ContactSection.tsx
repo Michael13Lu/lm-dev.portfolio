@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Mail, Clock, Globe, Linkedin, Languages, ArrowUpRight } from "lucide-react";
+import {
+  Send,
+  Mail,
+  Clock,
+  Globe,
+  Linkedin,
+  Languages,
+  ArrowUpRight,
+  Phone,
+  MessageCircle,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
@@ -11,6 +21,8 @@ const contactInfo: { icon: React.ElementType; label: string; value: string; href
   ...(siteConfig.email
     ? [{ icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` }]
     : []),
+  { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: siteConfig.whatsapp },
+  { icon: Phone, label: "Phone", value: siteConfig.phone, href: siteConfig.phoneHref },
   {
     icon: Linkedin,
     label: "LinkedIn",
@@ -125,24 +137,41 @@ export function ContactSection() {
               {!siteConfig.email ? (
                 <div className="text-center py-10">
                   <div className="w-14 h-14 rounded-full bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center mx-auto mb-4">
-                    <Linkedin size={20} className="text-indigo-400" />
+                    <MessageCircle size={20} className="text-indigo-400" />
                   </div>
                   <h3 className="text-white font-semibold text-lg mb-2">
                     The fastest way to reach me
                   </h3>
                   <p className="text-slate-400 text-sm max-w-md mx-auto mb-6">
-                    Send me a message on LinkedIn with a short description of the project, the
+                    Message me on WhatsApp or LinkedIn with a short description of the project, the
                     timeline, and an approximate budget.
                   </p>
-                  <a
-                    href={siteConfig.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-colors"
-                  >
-                    Message me on LinkedIn
-                    <ArrowUpRight size={16} />
-                  </a>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a
+                      href={siteConfig.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-colors"
+                    >
+                      <MessageCircle size={16} />
+                      Chat on WhatsApp
+                    </a>
+                    <a
+                      href={siteConfig.socials.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/12 hover:border-white/25 hover:bg-white/5 text-white font-medium transition-colors"
+                    >
+                      Message me on LinkedIn
+                      <ArrowUpRight size={16} />
+                    </a>
+                  </div>
+                  <p className="text-slate-500 text-sm mt-5">
+                    Or call{" "}
+                    <a href={siteConfig.phoneHref} className="text-slate-300 hover:text-white whitespace-nowrap">
+                      {siteConfig.phone}
+                    </a>
+                  </p>
                 </div>
               ) : opened ? (
                 <div className="text-center py-10">
