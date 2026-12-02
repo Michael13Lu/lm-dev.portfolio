@@ -37,6 +37,9 @@ const stats = [
   { value: "Web · Mobile", label: "SaaS · CRM" },
 ];
 
+// Path in /public to the portrait, or null to show the monogram card instead.
+const PORTRAIT: string | null = null;
+
 export function AboutSection() {
   return (
     <section id="about" className="py-24 sm:py-32">
@@ -51,25 +54,56 @@ export function AboutSection() {
                 className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-indigo-600/25 via-violet-600/10 to-transparent blur-2xl"
               />
               <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b18] shadow-2xl shadow-black/60">
-                <div className="relative aspect-[4/5]">
-                  <Image
-                    src="/michael.png"
-                    alt="Michael Luboshenko, full-stack developer"
-                    fill
-                    sizes="(min-width: 1024px) 420px, 90vw"
-                    className="object-cover object-top"
-                    priority
-                  />
-                  {/* fade into the card so the caption reads cleanly */}
-                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0b0b18] via-[#0b0b18]/70 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-xl font-semibold text-white tracking-tight">
-                      {siteConfig.name}
-                    </p>
-                    <p className="text-sm text-indigo-300 mt-0.5">
-                      Full-Stack Developer · SaaS, Web &amp; Mobile
-                    </p>
+                {PORTRAIT ? (
+                  <div className="relative aspect-[4/5]">
+                    <Image
+                      src={PORTRAIT}
+                      alt="Michael Luboshenko, full-stack developer"
+                      fill
+                      sizes="(min-width: 1024px) 420px, 90vw"
+                      className="object-cover object-top"
+                      priority
+                    />
                   </div>
+                ) : (
+                  /* No photo yet: a monogram card with the stack, in the site's palette */
+                  <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden">
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 opacity-[0.07]"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(rgba(255,255,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.8) 1px,transparent 1px)",
+                        backgroundSize: "32px 32px",
+                      }}
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute -top-1/4 left-1/2 -translate-x-1/2 w-[120%] aspect-square rounded-full bg-[radial-gradient(circle,rgba(99,102,241,.35),transparent_60%)]"
+                    />
+                    <div className="relative h-full flex flex-col items-center justify-center gap-5 p-6">
+                      <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-900/50 flex items-center justify-center">
+                        <span className="text-4xl font-extrabold text-white tracking-tight">ML</span>
+                      </div>
+                      <div className="flex flex-wrap justify-center gap-2 max-w-[18rem]">
+                        {[".NET", "Angular", "Next.js", "React Native", "AWS", "PostgreSQL"].map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-1 rounded-md text-xs font-medium text-indigo-200 bg-indigo-500/10 border border-indigo-400/20"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="px-6 py-4 border-t border-white/8">
+                  <p className="text-xl font-semibold text-white tracking-tight">{siteConfig.name}</p>
+                  <p className="text-sm text-indigo-300 mt-0.5">
+                    Full-Stack Developer · SaaS, Web &amp; Mobile
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-3 divide-x divide-white/8 border-t border-white/8">
