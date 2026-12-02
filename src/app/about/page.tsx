@@ -5,7 +5,7 @@ import { CTASection } from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Michael Lu — full-stack developer specialising in internal business systems, admin platforms, dashboards, and workflow automation. Available for remote projects.",
+    "Michael Luboshenko — full-stack .NET and Angular developer and Dynamics 365 CRM specialist with 10+ years of experience. Available for remote projects.",
 };
 
 export default function AboutPage() {

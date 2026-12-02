@@ -1,22 +1,25 @@
 /**
- * Site-wide configuration — Michael Lu personal portfolio.
+ * Site-wide configuration — Michael Luboshenko personal portfolio.
  */
 export const siteConfig = {
-  name: "Michael Lu",
-  title: "Michael Lu — Business Systems & Full-Stack Developer",
+  name: "Michael Luboshenko",
+  shortName: "Michael Lu",
+  title: "Michael Luboshenko — Full-Stack .NET, Angular & Dynamics 365 CRM Developer",
   description:
-    "I build practical business software: internal systems, dashboards, admin platforms, automation tools, and AI-assisted solutions that help organizations work better.",
+    "Full-stack developer with 10+ years of experience: .NET Core and Angular web applications, Microsoft Dynamics 365 CRM customisation, integrations and reports, and cloud deployment on AWS. Remote, for companies worldwide.",
   url: "https://lm-dev-portfolio.vercel.app",
-  tagline: "Internal systems, dashboards, and automation tools that help businesses run better.",
+  tagline: "Web applications, CRM customisation and integrations for companies worldwide.",
+  // Public contact email shown on the site and used by the contact form.
+  // Leave empty to hide email links (the form then points visitors to LinkedIn).
   email: "",
-  location: "Remote — Worldwide",
+  location: "Holon, Israel — working remotely worldwide",
   availability: "Open to remote projects worldwide",
+  languages: "English, Hebrew, Russian",
 
-  // Social links
+  // Social links (empty values are hidden)
   socials: {
     github: "https://github.com/Michael13Lu",
-    linkedin: "",
-    twitter: "",
+    linkedin: "https://www.linkedin.com/in/michael-luboshenko-549408a4",
   },
 
   // Contact link
@@ -24,27 +27,29 @@ export const siteConfig = {
 
   // SEO
   keywords: [
-    "business systems developer",
     "full-stack developer",
-    "Angular developer",
+    "freelance .NET developer",
     "ASP.NET Core developer",
-    "admin systems",
+    "Angular developer",
+    "Dynamics 365 CRM developer",
+    "Dynamics CRM plugins",
+    "CRM customisation",
+    "CRM integration",
+    "SSIS",
+    "SSRS",
+    "SQL Server",
+    "PostgreSQL",
+    "AWS",
+    "Node.js",
+    "Python",
     "internal tools",
     "dashboards",
-    "data analysis",
     "API integrations",
     "process automation",
-    "CRM systems",
-    "AI-assisted tools",
-    "AI agents",
-    "cloud deployment",
-    "CI/CD",
-    "TypeScript developer",
-    "C# developer",
     "remote developer",
-    "freelance full-stack developer",
+    "Israel software developer",
   ],
 
-  // Open Graph image (place in /public)
+  // Open Graph image (in /public)
   ogImage: "/og-image.png",
 } as const;

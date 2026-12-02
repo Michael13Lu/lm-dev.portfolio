@@ -115,12 +115,12 @@ export function HeroSection() {
           transition={{ duration: 0.7, delay: 0.08 }}
           className="text-5xl sm:text-6xl lg:text-[4.75rem] font-bold text-white tracking-tight leading-[1.05] mb-6"
         >
-          Internal systems,{" "}
+          Business web apps{" "}
+          <br className="hidden sm:block" />
+          and{" "}
           <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
-            dashboards,
+            Dynamics 365 CRM.
           </span>
-          <br />
-          and automation tools.
         </motion.h1>
 
         <motion.p
@@ -129,8 +129,9 @@ export function HeroSection() {
           transition={{ duration: 0.65, delay: 0.18 }}
           className="text-lg sm:text-xl text-slate-400 leading-relaxed max-w-2xl mb-10"
         >
-          I build the backend of your business — admin platforms, access control, reporting tools,
-          and workflow automation. End-to-end. Production-ready. Remote.
+          Full-stack developer with 10+ years in .NET Core, Angular, and SQL Server. I build
+          internal systems and dashboards, customise and integrate Dynamics 365 CRM, and deploy to
+          AWS. Remote, in English, Hebrew, or Russian.
         </motion.p>
 
         <motion.div

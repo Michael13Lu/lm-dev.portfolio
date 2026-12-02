@@ -15,7 +15,11 @@ export interface Project {
   githubUrl?: string;
   featured?: boolean;
   results?: string[];
+  /** "professional" = built in employment, code under NDA; "open-source" = public repo on GitHub */
+  kind: ProjectKind;
 }
+
+export type ProjectKind = "professional" | "open-source";
 
 export type ProjectCategory =
   | "web-app"
@@ -23,7 +27,10 @@ export type ProjectCategory =
   | "api"
   | "automation"
   | "ai"
-  | "internal-tool";
+  | "internal-tool"
+  | "crm"
+  | "mobile-app"
+  | "browser-extension";
 
 export interface Service {
   id: string;

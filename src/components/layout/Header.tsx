@@ -44,7 +44,7 @@ export function Header() {
             className="text-white font-bold text-lg tracking-tight hover:text-indigo-400 transition-colors"
           >
             <span className="text-indigo-400">&lt;</span>
-            {siteConfig.name}
+            {siteConfig.shortName}
             <span className="text-indigo-400"> /&gt;</span>
           </Link>
 

@@ -1,5 +1,5 @@
-import { ArrowRight } from "lucide-react";
-import { featuredProjects } from "@/data/projects";
+import { ArrowRight, Github, ExternalLink } from "lucide-react";
+import { featuredProjects, categoryLabel } from "@/data/projects";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,8 +12,8 @@ export function ProjectsSection() {
         <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <SectionHeading
             eyebrow="Work"
-            title="Projects that solved real problems"
-            description="Each project started with a business problem — not a technology preference."
+            title="CRM, business systems, and open source"
+            description="Professional work under NDA, described in general terms, and public projects with live demos and code."
             align="left"
           />
           <Button href="/projects" variant="secondary" className="shrink-0">
@@ -27,8 +27,11 @@ export function ProjectsSection() {
             <StaggerItem key={project.id}>
               <div className="group rounded-2xl border border-white/8 bg-white/[0.025] p-6 h-full flex flex-col hover:border-white/16 hover:bg-white/[0.04] transition-all duration-300 hover:-translate-y-0.5">
                 {/* Category */}
-                <div className="mb-5">
-                  <Badge variant="indigo">{project.category.replace("-", " ")}</Badge>
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <Badge variant="indigo">{categoryLabel(project.category)}</Badge>
+                  <span className="text-[11px] text-slate-500">
+                    {project.kind === "professional" ? "Professional" : "Open source"}
+                  </span>
                 </div>
 
                 {/* Title + description */}
@@ -50,6 +53,31 @@ export function ProjectsSection() {
                     </span>
                   ))}
                 </div>
+
+                {(project.liveUrl || project.githubUrl) && (
+                  <div className="flex gap-4 mt-4">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-indigo-300 hover:text-white transition-colors"
+                      >
+                        <ExternalLink size={12} /> Live demo
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+                      >
+                        <Github size={12} /> Code
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </StaggerItem>
           ))}

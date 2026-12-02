@@ -1,29 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Mail, Clock, Globe } from "lucide-react";
+import { Send, Mail, Clock, Globe, Linkedin, Languages, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { siteConfig } from "@/config/site";
 
-const contactInfo = [
+const contactInfo: { icon: React.ElementType; label: string; value: string; href?: string }[] = [
+  ...(siteConfig.email
+    ? [{ icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` }]
+    : []),
   {
-    icon: Mail,
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
+    icon: Linkedin,
+    label: "LinkedIn",
+    value: "Message me on LinkedIn",
+    href: siteConfig.socials.linkedin,
   },
-  {
-    icon: Globe,
-    label: "Availability",
-    value: "Remote — open to projects worldwide",
-  },
-  {
-    icon: Clock,
-    label: "Response time",
-    value: "Within 24 hours",
-  },
+  { icon: Globe, label: "Location", value: siteConfig.location },
+  { icon: Languages, label: "Languages", value: siteConfig.languages },
+  { icon: Clock, label: "Response time", value: "Within 24 hours on working days" },
+];
+
+const budgetOptions = [
+  { value: "<5k", label: "Under $5,000" },
+  { value: "5k-15k", label: "$5,000 – $15,000" },
+  { value: "15k-50k", label: "$15,000 – $50,000" },
+  { value: "50k+", label: "$50,000+" },
+  { value: "ongoing", label: "Ongoing retainer" },
+  { value: "hourly", label: "Hourly / small task" },
 ];
 
 interface FormState {
@@ -37,7 +42,7 @@ const initialForm: FormState = { name: "", email: "", budget: "", message: "" };
 
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(initialForm);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [opened, setOpened] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -45,14 +50,24 @@ export function ContactSection() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // No backend: the form composes an email in the visitor's own mail app, so no
+  // message is ever lost silently. Swap for Formspree / Resend to send in-page.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("sending");
-    // TODO: wire up to Formspree / Resend / API route
-    // Simulating a short delay for demo purposes
-    await new Promise((r) => setTimeout(r, 1200));
-    setStatus("success");
-    setForm(initialForm);
+    const budget = budgetOptions.find((b) => b.value === form.budget)?.label ?? "Not specified";
+    const subject = `Project enquiry from ${form.name}`;
+    const body = [
+      form.message,
+      "",
+      "---",
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Budget: ${budget}`,
+    ].join("\n");
+    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
   };
 
   const inputClass =
@@ -67,10 +82,11 @@ export function ContactSection() {
               Get in touch
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-              Tell me about your system
+              Tell me about your project
             </h2>
             <p className="text-slate-400 text-lg max-w-xl mx-auto">
-              Describe what you need to build or fix. I read every message personally and respond within 24 hours — no forms that go nowhere.
+              Describe what you need to build, fix, or integrate. I read every message personally
+              and reply within 24 hours on working days.
             </p>
           </div>
         </AnimatedSection>
@@ -83,12 +99,15 @@ export function ContactSection() {
                 <div className="w-9 h-9 rounded-lg bg-indigo-500/12 border border-indigo-500/20 flex items-center justify-center shrink-0">
                   <Icon size={16} className="text-indigo-400" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-slate-500 font-medium mb-0.5">{label}</p>
                   {href ? (
                     <a
                       href={href}
-                      className="text-sm text-slate-300 hover:text-white transition-colors"
+                      {...(href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="text-sm text-slate-300 hover:text-white transition-colors break-words"
                     >
                       {value}
                     </a>
@@ -98,46 +117,66 @@ export function ContactSection() {
                 </div>
               </Card>
             ))}
-
-            {/* Availability note */}
-            <Card className="border-emerald-500/15 bg-emerald-500/[0.04] py-4">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-semibold text-emerald-400">Currently available</span>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                I have capacity for new projects. Reach out and let&apos;s see if we&apos;re a good fit.
-              </p>
-            </Card>
           </AnimatedSection>
 
           {/* Contact form */}
           <AnimatedSection direction="right" className="lg:col-span-2">
             <Card accent className="p-8">
-              {status === "success" ? (
+              {!siteConfig.email ? (
+                <div className="text-center py-10">
+                  <div className="w-14 h-14 rounded-full bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center mx-auto mb-4">
+                    <Linkedin size={20} className="text-indigo-400" />
+                  </div>
+                  <h3 className="text-white font-semibold text-lg mb-2">
+                    The fastest way to reach me
+                  </h3>
+                  <p className="text-slate-400 text-sm max-w-md mx-auto mb-6">
+                    Send me a message on LinkedIn with a short description of the project, the
+                    timeline, and an approximate budget.
+                  </p>
+                  <a
+                    href={siteConfig.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-colors"
+                  >
+                    Message me on LinkedIn
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+              ) : opened ? (
                 <div className="text-center py-10">
                   <div className="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center mx-auto mb-4">
-                    <Send size={20} className="text-emerald-400" />
+                    <Mail size={20} className="text-emerald-400" />
                   </div>
-                  <h3 className="text-white font-semibold text-lg mb-2">Message sent!</h3>
-                  <p className="text-slate-400 text-sm">
-                    Thanks for reaching out. I&apos;ll get back to you within 24 hours.
+                  <h3 className="text-white font-semibold text-lg mb-2">Your email is ready</h3>
+                  <p className="text-slate-400 text-sm max-w-md mx-auto">
+                    Your mail app should have opened with the message filled in — press Send there.
+                    If nothing opened, write to{" "}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="text-indigo-300 hover:text-white"
+                    >
+                      {siteConfig.email}
+                    </a>{" "}
+                    or message me on LinkedIn.
                   </p>
                   <button
-                    onClick={() => setStatus("idle")}
+                    onClick={() => setOpened(false)}
                     className="mt-5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors"
                   >
-                    Send another message
+                    Back to the form
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs text-slate-500 font-medium mb-1.5">
+                      <label htmlFor="contact-name" className="block text-xs text-slate-500 font-medium mb-1.5">
                         Your name
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         value={form.name}
@@ -148,10 +187,11 @@ export function ContactSection() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-slate-500 font-medium mb-1.5">
+                      <label htmlFor="contact-email" className="block text-xs text-slate-500 font-medium mb-1.5">
                         Email address
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         value={form.email}
@@ -164,48 +204,50 @@ export function ContactSection() {
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 font-medium mb-1.5">
+                    <label htmlFor="contact-budget" className="block text-xs text-slate-500 font-medium mb-1.5">
                       Project budget (approx.)
                     </label>
                     <select
+                      id="contact-budget"
                       name="budget"
                       value={form.budget}
                       onChange={handleChange}
                       className={inputClass}
                     >
-                      <option value="" className="bg-[#0d0d1f]">Select a range…</option>
-                      <option value="<5k" className="bg-[#0d0d1f]">Under $5,000</option>
-                      <option value="5k-15k" className="bg-[#0d0d1f]">$5,000 – $15,000</option>
-                      <option value="15k-50k" className="bg-[#0d0d1f]">$15,000 – $50,000</option>
-                      <option value="50k+" className="bg-[#0d0d1f]">$50,000+</option>
-                      <option value="ongoing" className="bg-[#0d0d1f]">Ongoing retainer</option>
+                      <option value="" className="bg-[#0d0d1f]">
+                        Select a range…
+                      </option>
+                      {budgetOptions.map((b) => (
+                        <option key={b.value} value={b.value} className="bg-[#0d0d1f]">
+                          {b.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-500 font-medium mb-1.5">
+                    <label htmlFor="contact-message" className="block text-xs text-slate-500 font-medium mb-1.5">
                       Tell me about your project
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={form.message}
                       onChange={handleChange}
                       required
                       rows={5}
-                      placeholder="Describe what you need — the more detail the better. What problem are you solving? What does success look like?"
+                      placeholder="What do you need built, fixed, or integrated? Which systems are involved (e.g. Dynamics 365, SQL Server, AWS)? What is the timeline?"
                       className={`${inputClass} resize-none`}
                     />
                   </div>
 
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full"
-                    disabled={status === "sending"}
-                  >
-                    {status === "sending" ? "Sending…" : "Send message"}
+                  <Button type="submit" size="lg" className="w-full">
+                    Write the email
                     <Send size={16} />
                   </Button>
+                  <p className="text-xs text-slate-500 text-center">
+                    Opens your mail app with the message filled in.
+                  </p>
                 </form>
               )}
             </Card>

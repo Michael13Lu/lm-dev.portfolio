@@ -1,4 +1,4 @@
-import { Globe, LayoutDashboard, Plug, Zap, Brain, ShieldCheck, BarChart3 } from "lucide-react";
+import { Globe, LayoutDashboard, Plug, Zap, Brain, ShieldCheck, BarChart3, Users } from "lucide-react";
 import { services } from "@/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
@@ -11,6 +11,7 @@ const iconMap: Record<string, React.ElementType> = {
   Brain,
   ShieldCheck,
   BarChart3,
+  Users,
 };
 
 export function ServicesSection() {
@@ -23,7 +24,7 @@ export function ServicesSection() {
             <SectionHeading
               eyebrow="Services"
               title="What I build for businesses"
-              description="Not generic web development — concrete systems that solve operational problems and keep working reliably."
+              description="CRM customisation, business web applications, and the integrations that connect them — built to keep working reliably."
               align="left"
             />
           </AnimatedSection>

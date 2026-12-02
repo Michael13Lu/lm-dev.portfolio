@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Mail, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { navItems } from "@/data/navigation";
 
@@ -21,21 +21,22 @@ export function Footer() {
               <span className="text-indigo-400"> /&gt;</span>
             </Link>
             <p className="mt-3 text-sm text-slate-500 leading-relaxed max-w-xs">
-              Freelance full-stack developer building clean, scalable business software.
+              Full-stack .NET and Angular developer and Dynamics 365 CRM specialist. Remote
+              projects for companies worldwide.
             </p>
             {/* Social icons */}
             <div className="flex gap-3 mt-5">
               {[
                 { icon: Github, href: siteConfig.socials.github, label: "GitHub" },
                 { icon: Linkedin, href: siteConfig.socials.linkedin, label: "LinkedIn" },
-                { icon: Twitter, href: siteConfig.socials.twitter, label: "Twitter" },
-                { icon: Mail, href: `mailto:${siteConfig.email}`, label: "Email" },
-              ].map(({ icon: Icon, href, label }) => (
+                { icon: Mail, href: siteConfig.email ? `mailto:${siteConfig.email}` : "", label: "Email" },
+              ]
+                .filter(({ href }) => href)
+                .map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-label={label}
                   className="p-2 rounded-lg text-slate-500 hover:text-white hover:bg-white/6 border border-white/6 hover:border-white/12 transition-all duration-200"
                 >
@@ -72,10 +73,11 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <a
-                  href={`mailto:${siteConfig.email}`}
+                  href={siteConfig.email ? `mailto:${siteConfig.email}` : siteConfig.socials.linkedin}
+                  {...(siteConfig.email ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                   className="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
                 >
-                  {siteConfig.email}
+                  {siteConfig.email || "Message me on LinkedIn"}
                   <ArrowUpRight size={12} className="opacity-60" />
                 </a>
               </li>

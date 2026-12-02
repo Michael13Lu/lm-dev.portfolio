@@ -38,8 +38,8 @@ export function AboutSection() {
                   <div className="w-20 h-20 rounded-full bg-indigo-500/20 border border-indigo-500/30 mx-auto mb-4 flex items-center justify-center">
                     <span className="text-3xl font-bold text-indigo-400">ML</span>
                   </div>
-                  <p className="text-slate-400 text-sm">Michael Lu</p>
-                  <p className="text-slate-600 text-xs mt-1">Full-Stack Developer · Remote</p>
+                  <p className="text-slate-400 text-sm">Michael Luboshenko</p>
+                  <p className="text-slate-600 text-xs mt-1">Full-Stack & CRM Developer · Holon, Israel</p>
                 </div>
 
                 {/* Floating stat cards */}
@@ -48,8 +48,8 @@ export function AboutSection() {
                   <p className="text-xs text-slate-500">+ ASP.NET Core</p>
                 </div>
                 <div className="absolute -top-4 -left-4 px-4 py-3 rounded-xl border border-indigo-500/20 bg-indigo-950/80 backdrop-blur text-center shadow-xl">
-                  <p className="text-lg font-bold text-white">Open</p>
-                  <p className="text-xs text-slate-500">For projects</p>
+                  <p className="text-lg font-bold text-white">10+ years</p>
+                  <p className="text-xs text-slate-500">In production systems</p>
                 </div>
               </div>
             </div>
@@ -65,25 +65,25 @@ export function AboutSection() {
             </h2>
             <div className="space-y-4 text-slate-400 leading-relaxed mb-8">
               <p>
-                I&apos;m Michael — a full-stack developer focused on internal business systems:
-                admin platforms, management tools, operational dashboards, access control systems,
-                and workflow automation. The kind of software that doesn&apos;t get showcased
-                publicly but keeps the business running.
+                I&apos;m Michael — a full-stack developer with more than ten years of building
+                business software. Today I develop internal systems for a public-sector
+                organisation: admin platforms, operational dashboards, access control, and
+                workflow automation — the software that doesn&apos;t get showcased but keeps the
+                organisation running.
               </p>
               <p>
-                My core stack is Angular on the frontend and ASP.NET Core with C# on the backend.
-                I build with SQL Server, REST APIs, JWT authentication, and role-based access
-                control as standard parts of every system — not add-ons, but foundations.
+                Before that I spent several years as a Microsoft Dynamics CRM developer at
+                Dynamics partners: C# plugins, workflows, form scripting, SSIS integrations, and
+                SSRS reports for enterprise customers.
               </p>
               <p>
-                Beyond CRUD: I handle the hard parts — multi-level permissions, complex approval
-                workflows, cross-system integrations, and business process automation. I&apos;m
-                also integrating AI into internal tools where it reduces real manual work, not
-                just for the sake of it.
+                My core stack is Angular on the frontend and ASP.NET Core with C# on the backend,
+                on SQL Server. In my own projects I also work with Node.js and Next.js, Python,
+                PostgreSQL, and AWS — you can see the code on GitHub.
               </p>
               <p>
-                I work remotely with clients across industries who need systems built correctly —
-                not fast prototypes, but production-grade software their teams can rely on.
+                I take on remote projects for companies worldwide and work in English, Hebrew, and
+                Russian.
               </p>
             </div>
 

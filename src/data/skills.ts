@@ -24,13 +24,23 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "Data & Analytics",
+    category: "Dynamics 365 CRM",
     skills: [
-      { name: "SQL", level: 5 },
-      { name: "Data Analysis", level: 4 },
-      { name: "Data Processing", level: 4 },
+      { name: "Plugins (C#)", level: 5 },
+      { name: "Workflows & Actions", level: 5 },
+      { name: "Form Scripting (JS)", level: 4 },
+      { name: "SSIS Integrations", level: 4 },
+      { name: "SSRS Reports", level: 4 },
+    ],
+  },
+  {
+    category: "Data",
+    skills: [
+      { name: "SQL Server / T-SQL", level: 5 },
+      { name: "PostgreSQL", level: 3 },
+      { name: "Data Migration", level: 4 },
       { name: "Reporting Logic", level: 4 },
-      { name: "Business Analytics", level: 4 },
+      { name: "Data Analysis", level: 4 },
     ],
   },
   {
@@ -44,12 +54,13 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "AI & Automation",
+    category: "Also in my toolbox",
     skills: [
-      { name: "AI-assisted Tools", level: 3 },
-      { name: "AI Agents for Business", level: 3 },
-      { name: "Workflow Automation", level: 4 },
+      { name: "Node.js / Next.js", level: 3 },
+      { name: "Python", level: 3 },
+      { name: "React Native", level: 3 },
       { name: "LLM Integrations", level: 3 },
+      { name: "Workflow Automation", level: 4 },
     ],
   },
   {
@@ -76,17 +87,24 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const techStack = [
+  "Dynamics 365 CRM",
+  "SSIS",
+  "SSRS",
   "Angular",
   "TypeScript",
   "ASP.NET Core",
   "C#",
-  "SQL",
+  "SQL Server",
+  "PostgreSQL",
   "REST APIs",
   "JWT",
   "RBAC",
   "Entity Framework",
   "Angular Material",
   "AWS",
+  "Node.js",
+  "Next.js",
+  "Python",
   "Docker",
   "CI/CD",
   "Git",

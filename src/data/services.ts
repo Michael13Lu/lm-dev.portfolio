@@ -2,6 +2,20 @@ import type { Service } from "@/types";
 
 export const services: Service[] = [
   {
+    id: "dynamics-crm",
+    icon: "Users",
+    title: "Dynamics 365 CRM Customisation & Integration",
+    description:
+      "Microsoft Dynamics 365 / Dynamics CRM development — business logic in plugins and workflows, integrations with your other systems, and the reports your teams need.",
+    highlights: [
+      "C# plugins and custom workflow activities",
+      "JavaScript form logic, ribbon and UI customisation",
+      "SSIS packages for data migration and integrations",
+      "SSRS and operational reports",
+      "Requirements, development, and deployment between environments",
+    ],
+  },
+  {
     id: "internal-systems",
     icon: "LayoutDashboard",
     title: "Internal Business Systems & Admin Panels",
@@ -10,23 +24,9 @@ export const services: Service[] = [
     highlights: [
       "Multi-role admin panels with tailored views per user type",
       "Entity management with filtering, pagination, and bulk actions",
-      "User management, role assignments, and activity logging",
+      "Role and permission-based access control (JWT, RBAC) with activity logging",
       "Configurable workflows for business-specific processes",
       "Designed for daily use by operations teams, not just IT",
-    ],
-  },
-  {
-    id: "access-control",
-    icon: "ShieldCheck",
-    title: "Role & Permission-Based Access Control",
-    description:
-      "Granular access control systems that enforce who can see, edit, or act on every resource in your platform — auditable, configurable, and built into the architecture from day one.",
-    highlights: [
-      "JWT authentication with refresh token management",
-      "Role hierarchy and resource-level permission enforcement",
-      "Unit-based or department-scoped access logic",
-      "Admin interface for managing users and their permissions",
-      "Audit trails and access logging for compliance",
     ],
   },
   {
@@ -46,15 +46,15 @@ export const services: Service[] = [
   {
     id: "api-backend",
     icon: "Plug",
-    title: "Secure API & Backend Development",
+    title: "APIs, Backend & Cloud Deployment",
     description:
-      "Structured, well-documented APIs and backend services built with ASP.NET Core — designed for reliability, clear separation of concerns, and safe integration with any frontend or external system.",
+      "Structured APIs and backend services with ASP.NET Core or Node.js, on SQL Server or PostgreSQL — deployed to AWS or another cloud with a repeatable pipeline.",
     highlights: [
       "RESTful API design with DTOs and layered architecture",
       "Third-party system integrations and data sync",
       "Background jobs, scheduled tasks, and event handling",
-      "Input validation, error handling, and secure endpoints",
-      "Entity Framework with SQL Server — maintainable data layer",
+      "Entity Framework with SQL Server or PostgreSQL",
+      "Deployment to AWS, Vercel, or Railway with CI/CD",
     ],
   },
   {
