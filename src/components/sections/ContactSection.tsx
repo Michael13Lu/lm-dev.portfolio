@@ -265,7 +265,7 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       rows={5}
-                      placeholder="What do you need built, fixed, or integrated? Which systems are involved (e.g. Dynamics 365, SQL Server, AWS)? What is the timeline?"
+                      placeholder="What do you need built, fixed, or integrated? Is it a SaaS product, a mobile app, a CRM or an internal system? What is the timeline?"
                       className={`${inputClass} resize-none`}
                     />
                   </div>

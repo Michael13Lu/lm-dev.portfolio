@@ -11,7 +11,7 @@ export const siteConfig = {
   tagline: "SaaS, web and mobile apps, built end to end for companies worldwide.",
   // Public contact email shown on the site and used by the contact form.
   // Leave empty to hide email links (the form then points visitors to LinkedIn).
-  email: "",
+  email: "michael13lu@gmail.com",
   // Phone shown on the site (display form) and its WhatsApp chat link.
   phone: "+972 54-732-3490",
   phoneHref: "tel:+972547323490",
