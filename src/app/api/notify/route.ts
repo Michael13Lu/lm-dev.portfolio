@@ -35,7 +35,9 @@ export async function POST(req: Request) {
   const phone = process.env.CALLMEBOT_PHONE;
   const apikey = process.env.CALLMEBOT_APIKEY;
   if (!phone || !apikey) {
-    return NextResponse.json({ ok: false, reason: "not-configured" }, { status: 503 });
+    // Names only, never values: tells the owner which variable Vercel is missing.
+    const missing = [!phone && "CALLMEBOT_PHONE", !apikey && "CALLMEBOT_APIKEY"].filter(Boolean);
+    return NextResponse.json({ ok: false, reason: "not-configured", missing }, { status: 503 });
   }
 
   // Only accept calls from this site's own pages.
