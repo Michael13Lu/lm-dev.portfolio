@@ -12,6 +12,9 @@ export const siteConfig = {
   // Public contact email shown on the site and used by the contact form.
   // Leave empty to hide email links (the form then points visitors to LinkedIn).
   email: "michael13lu@gmail.com",
+  // Web3Forms access key (public by design; it only lets the form send to the email above).
+  // Empty = the form falls back to opening the visitor's mail app.
+  formKey: "27a7b5f4-c928-4cdf-b6a5-c7f8bbf608f0",
   // Phone shown on the site (display form) and its WhatsApp chat link.
   phone: "+972 54-732-3490",
   phoneHref: "tel:+972547323490",

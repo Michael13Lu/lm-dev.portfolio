@@ -54,7 +54,8 @@ const initialForm: FormState = { name: "", email: "", budget: "", message: "" };
 
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(initialForm);
-  const [opened, setOpened] = useState(false);
+  // idle → sending → sent | error. "opened" = mailto fallback was used (no form key).
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "opened">("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -62,24 +63,57 @@ export function ContactSection() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  // No backend: the form composes an email in the visitor's own mail app, so no
-  // message is ever lost silently. Swap for Formspree / Resend to send in-page.
-  const handleSubmit = (e: React.FormEvent) => {
+  // With a Web3Forms key the message is delivered straight to siteConfig.email.
+  // Without one, the form falls back to composing the email in the visitor's mail app.
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const budget = budgetOptions.find((b) => b.value === form.budget)?.label ?? "Not specified";
     const subject = `Project enquiry from ${form.name}`;
-    const body = [
-      form.message,
-      "",
-      "---",
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Budget: ${budget}`,
-    ].join("\n");
-    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+
+    if (!siteConfig.formKey) {
+      const body = [
+        form.message,
+        "",
+        "---",
+        `Name: ${form.name}`,
+        `Email: ${form.email}`,
+        `Budget: ${budget}`,
+      ].join("\n");
+      window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+      setStatus("opened");
+      return;
+    }
+
+    // Honeypot: bots fill hidden fields, people don't.
+    const botcheck = (e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)
+      ?.checked;
+    if (botcheck) return;
+
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: siteConfig.formKey,
+          subject,
+          from_name: `${siteConfig.shortName} portfolio`,
+          name: form.name,
+          email: form.email,
+          replyto: form.email,
+          budget,
+          message: form.message,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+      setStatus("sent");
+      setForm(initialForm);
+    } catch {
+      setStatus("error");
+    }
   };
 
   const inputClass =
@@ -173,7 +207,24 @@ export function ContactSection() {
                     </a>
                   </p>
                 </div>
-              ) : opened ? (
+              ) : status === "sent" ? (
+                <div className="text-center py-10">
+                  <div className="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center mx-auto mb-4">
+                    <Mail size={20} className="text-emerald-400" />
+                  </div>
+                  <h3 className="text-white font-semibold text-lg mb-2">Message sent</h3>
+                  <p className="text-slate-400 text-sm max-w-md mx-auto">
+                    Thanks — your message is in my inbox. I&apos;ll reply to the email you gave
+                    within 24 hours on working days.
+                  </p>
+                  <button
+                    onClick={() => setStatus("idle")}
+                    className="mt-5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : status === "opened" ? (
                 <div className="text-center py-10">
                   <div className="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center mx-auto mb-4">
                     <Mail size={20} className="text-emerald-400" />
@@ -191,7 +242,7 @@ export function ContactSection() {
                     or message me on LinkedIn.
                   </p>
                   <button
-                    onClick={() => setOpened(false)}
+                    onClick={() => setStatus("idle")}
                     className="mt-5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors"
                   >
                     Back to the form
@@ -199,6 +250,14 @@ export function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs text-slate-500 font-medium mb-1.5">
@@ -270,12 +329,37 @@ export function ContactSection() {
                     />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full">
-                    Write the email
+                  {status === "error" && (
+                    <p role="alert" className="text-sm text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-xl px-4 py-3">
+                      The message didn&apos;t go through. Please try again, or write to{" "}
+                      <a href={`mailto:${siteConfig.email}`} className="underline hover:text-white">
+                        {siteConfig.email}
+                      </a>{" "}
+                      or on{" "}
+                      <a
+                        href={siteConfig.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-white"
+                      >
+                        WhatsApp
+                      </a>
+                      .
+                    </p>
+                  )}
+
+                  <Button type="submit" size="lg" className="w-full" disabled={status === "sending"}>
+                    {siteConfig.formKey
+                      ? status === "sending"
+                        ? "Sending…"
+                        : "Send message"
+                      : "Write the email"}
                     <Send size={16} />
                   </Button>
                   <p className="text-xs text-slate-500 text-center">
-                    Opens your mail app with the message filled in.
+                    {siteConfig.formKey
+                      ? `Goes straight to my inbox — I reply within 24 hours on working days.`
+                      : "Opens your mail app with the message filled in."}
                   </p>
                 </form>
               )}
