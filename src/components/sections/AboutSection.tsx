@@ -40,7 +40,7 @@ const stats = [
 // Path in /public to the portrait, or null to show the monogram card instead.
 const PORTRAIT: string | null = null;
 // Small round photo next to the name (used when there is no large portrait); null = "ML" monogram.
-const AVATAR: string | null = "/michael-avatar.jpg";
+const AVATAR: string | null = "/michael-avatar.png";
 
 export function AboutSection() {
   return (
@@ -86,6 +86,7 @@ export function AboutSection() {
                             alt="Michael Luboshenko"
                             width={160}
                             height={160}
+                            quality={90}
                             className="w-full h-full rounded-full object-cover"
                             priority
                           />
