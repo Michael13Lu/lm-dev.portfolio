@@ -30,7 +30,8 @@ body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip (not hidden) so body doesn't become a scroll container — keeps position: sticky working */
+  overflow-x: clip;
 }
 
 /* ─── Tailwind theme extensions ──────────────────────────── */

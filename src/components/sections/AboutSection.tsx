@@ -65,45 +65,49 @@ export function AboutSection() {
                       priority
                     />
                   </div>
-                ) : (
-                  /* No photo yet: a monogram card with the stack, in the site's palette */
-                  <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden">
+                ) : null}
+
+                {/* Identity: monogram (only without a photo), name and role */}
+                <div className="relative overflow-hidden px-6 pt-6 pb-5">
+                  {!PORTRAIT && (
                     <div
                       aria-hidden
-                      className="absolute inset-0 opacity-[0.07]"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(rgba(255,255,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.8) 1px,transparent 1px)",
-                        backgroundSize: "32px 32px",
-                      }}
+                      className="absolute -top-24 -right-16 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,.28),transparent_65%)]"
                     />
-                    <div
-                      aria-hidden
-                      className="absolute -top-1/4 left-1/2 -translate-x-1/2 w-[120%] aspect-square rounded-full bg-[radial-gradient(circle,rgba(99,102,241,.35),transparent_60%)]"
-                    />
-                    <div className="relative h-full flex flex-col items-center justify-center gap-5 p-6">
-                      <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-900/50 flex items-center justify-center">
-                        <span className="text-4xl font-extrabold text-white tracking-tight">ML</span>
+                  )}
+                  <div className="relative flex items-center gap-4">
+                    {!PORTRAIT && (
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-900/50 flex items-center justify-center shrink-0">
+                        <span className="text-2xl font-extrabold text-white tracking-tight">ML</span>
                       </div>
-                      <div className="flex flex-wrap justify-center gap-2 max-w-[18rem]">
-                        {[".NET", "Angular", "Next.js", "React Native", "AWS", "PostgreSQL"].map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-1 rounded-md text-xs font-medium text-indigo-200 bg-indigo-500/10 border border-indigo-400/20"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-xl font-semibold text-white tracking-tight">{siteConfig.name}</p>
+                      <p className="text-sm text-indigo-300 mt-0.5">
+                        Full-Stack Developer · SaaS, Web &amp; Mobile
+                      </p>
+                      <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        {siteConfig.availability}
+                      </p>
                     </div>
                   </div>
-                )}
 
-                <div className="px-6 py-4 border-t border-white/8">
-                  <p className="text-xl font-semibold text-white tracking-tight">{siteConfig.name}</p>
-                  <p className="text-sm text-indigo-300 mt-0.5">
-                    Full-Stack Developer · SaaS, Web &amp; Mobile
+                  <p className="relative text-[11px] uppercase tracking-widest text-slate-500 font-semibold mt-6 mb-2.5">
+                    Core stack
                   </p>
+                  <div className="relative flex flex-wrap gap-2">
+                    {[".NET", "Angular", "Next.js", "React Native", "Node.js", "AWS", "PostgreSQL", "SQL Server"].map(
+                      (t) => (
+                        <span
+                          key={t}
+                          className="px-2.5 py-1 rounded-md text-xs font-medium text-indigo-200 bg-indigo-500/10 border border-indigo-400/20"
+                        >
+                          {t}
+                        </span>
+                      )
+                    )}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-3 divide-x divide-white/8 border-t border-white/8">
