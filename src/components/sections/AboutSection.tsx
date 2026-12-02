@@ -1,111 +1,165 @@
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, MapPin, Languages, Layers, ShieldCheck, Workflow, Target } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { siteConfig } from "@/config/site";
 
 const values = [
   {
+    icon: Target,
     title: "Business logic first",
     description:
-      "Before writing code, I understand the business process — who does what, what data matters, and where the real complexity is.",
+      "I start from the process — who does what, which data matters, where the real complexity is.",
   },
   {
+    icon: Layers,
     title: "Practical over clever",
     description:
-      "I choose the solution that fits the problem. No over-engineering — just reliable software that teams can actually work with every day.",
+      "The solution that fits the problem. Reliable software teams can work with every day.",
   },
   {
-    title: "Built for daily operational use",
+    icon: ShieldCheck,
+    title: "Built for daily use",
     description:
-      "The systems I build are designed to be used by real people under real conditions — with proper access control, clear interfaces, and room to grow.",
+      "Real users, real conditions: proper access control, clear interfaces, room to grow.",
   },
   {
+    icon: Workflow,
     title: "End-to-end ownership",
     description:
-      "From gathering requirements and designing architecture to deployment and handoff — I take full responsibility for the system I deliver.",
+      "Requirements, architecture, delivery and handoff — I own the system I deliver.",
   },
+];
+
+const stats = [
+  { value: "10+", label: "years in production" },
+  { value: "3", label: "languages" },
+  { value: "Web · Mobile", label: "SaaS · CRM" },
 ];
 
 export function AboutSection() {
   return (
     <section id="about" className="py-24 sm:py-32">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left — Visual block */}
-          <AnimatedSection direction="left">
-            <div className="relative">
-              <div className="w-full aspect-square max-w-sm mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br from-indigo-900/40 to-[#0d0d1f] border border-white/10 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-20 h-20 rounded-full bg-indigo-500/20 border border-indigo-500/30 mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-3xl font-bold text-indigo-400">ML</span>
+        <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 items-start">
+          {/* Left — portrait */}
+          <AnimatedSection direction="left" className="lg:sticky lg:top-28">
+            <div className="relative max-w-sm mx-auto lg:max-w-none">
+              {/* soft glow behind the card */}
+              <div
+                aria-hidden
+                className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-indigo-600/25 via-violet-600/10 to-transparent blur-2xl"
+              />
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b18] shadow-2xl shadow-black/60">
+                <div className="relative aspect-[4/5]">
+                  <Image
+                    src="/michael.png"
+                    alt="Michael Luboshenko, full-stack developer"
+                    fill
+                    sizes="(min-width: 1024px) 420px, 90vw"
+                    className="object-cover object-top"
+                    priority
+                  />
+                  {/* fade into the card so the caption reads cleanly */}
+                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0b0b18] via-[#0b0b18]/70 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <p className="text-xl font-semibold text-white tracking-tight">
+                      {siteConfig.name}
+                    </p>
+                    <p className="text-sm text-indigo-300 mt-0.5">
+                      Full-Stack Developer · SaaS, Web &amp; Mobile
+                    </p>
                   </div>
-                  <p className="text-slate-400 text-sm">Michael Luboshenko</p>
-                  <p className="text-slate-600 text-xs mt-1">Full-Stack Developer · Holon, Israel</p>
                 </div>
 
-                {/* Floating stat cards */}
-                <div className="absolute -bottom-4 -right-4 px-4 py-3 rounded-xl border border-white/10 bg-[#0d0d1f]/90 backdrop-blur text-center shadow-xl">
-                  <p className="text-lg font-bold text-white">Angular</p>
-                  <p className="text-xs text-slate-500">+ ASP.NET Core</p>
+                <div className="grid grid-cols-3 divide-x divide-white/8 border-t border-white/8">
+                  {stats.map((s) => (
+                    <div key={s.label} className="px-3 py-4 text-center min-w-0">
+                      <p className="text-sm sm:text-base font-semibold text-white truncate">{s.value}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5 truncate">{s.label}</p>
+                    </div>
+                  ))}
                 </div>
-                <div className="absolute -top-4 -left-4 px-4 py-3 rounded-xl border border-indigo-500/20 bg-indigo-950/80 backdrop-blur text-center shadow-xl">
-                  <p className="text-lg font-bold text-white">10+ years</p>
-                  <p className="text-xs text-slate-500">In production systems</p>
-                </div>
+              </div>
+
+              <div className="relative mt-4 flex flex-wrap justify-center lg:justify-start gap-2 text-xs text-slate-400">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
+                  <MapPin size={12} className="text-indigo-400" />
+                  Holon, Israel · remote worldwide
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
+                  <Languages size={12} className="text-indigo-400" />
+                  {siteConfig.languages}
+                </span>
               </div>
             </div>
           </AnimatedSection>
 
-          {/* Right — Content */}
+          {/* Right — content */}
           <AnimatedSection direction="right">
             <p className="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3">
               About me
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-5">
-              I build software that organizations actually depend on.
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-6">
+              I build software that organisations actually depend on.
             </h2>
-            <div className="space-y-4 text-slate-400 leading-relaxed mb-8">
-              <p>
+
+            <div className="space-y-4 text-slate-400 leading-relaxed">
+              <p className="text-lg text-slate-300">
                 I&apos;m Michael — a full-stack developer with more than ten years of building
-                business software. Today I develop internal systems for a public-sector
-                organisation: admin platforms, operational dashboards, access control, and
-                workflow automation — the software that doesn&apos;t get showcased but keeps the
-                organisation running.
+                business software, from internal platforms to my own SaaS products.
               </p>
               <p>
-                My core stack is Angular and ASP.NET Core with C# on SQL Server. In my own products
-                I build with Next.js and Node.js, React Native for mobile, PostgreSQL, Python, and
-                AWS — a SaaS CRM, a mobile calorie tracker, a Chrome extension, and AI tools, all
+                Today I develop internal systems for a public-sector organisation: admin platforms,
+                operational dashboards, access control and workflow automation — the software that
+                keeps an organisation running. My core stack there is Angular and ASP.NET Core with
+                C# on SQL Server.
+              </p>
+              <p>
+                In my own products I work with Next.js, Node.js, React Native, PostgreSQL, Python
+                and AWS — a SaaS CRM, a mobile calorie tracker, a Chrome extension and AI tools, all
                 with code on GitHub.
               </p>
               <p>
                 CRM is a long-standing area for me: several years as a Microsoft Dynamics CRM
-                developer for enterprise customers, and now my own SaaS CRM. Whether you need a
-                CRM built from scratch, or HubSpot, Salesforce, Zoho, or Dynamics connected to the
-                rest of your systems, I can help.
-              </p>
-              <p>
-                I take on remote projects for companies worldwide and work in English, Hebrew, and
-                Russian.
+                developer for enterprise customers, and now my own SaaS CRM. I build CRMs from
+                scratch or connect HubSpot, Salesforce, Zoho or Dynamics to the rest of your
+                systems.
               </p>
             </div>
 
             {/* Values */}
-            <div className="space-y-4 mb-8">
-              {values.map((v) => (
-                <div key={v.title} className="flex gap-3">
-                  <CheckCircle2 size={17} className="text-indigo-400 mt-0.5 shrink-0" />
-                  <div>
-                    <p className="text-white text-sm font-medium">{v.title}</p>
-                    <p className="text-slate-500 text-sm mt-0.5">{v.description}</p>
+            <div className="grid sm:grid-cols-2 gap-3 mt-8">
+              {values.map(({ icon: Icon, title, description }) => (
+                <div
+                  key={title}
+                  className="rounded-2xl border border-white/8 bg-white/[0.025] p-4 hover:border-indigo-500/30 transition-colors"
+                >
+                  <div className="flex items-center gap-2.5 mb-1.5">
+                    <span className="w-7 h-7 rounded-lg bg-indigo-500/12 border border-indigo-500/20 flex items-center justify-center shrink-0">
+                      <Icon size={14} className="text-indigo-400" />
+                    </span>
+                    <p className="text-white text-sm font-semibold">{title}</p>
                   </div>
+                  <p className="text-slate-500 text-sm leading-relaxed">{description}</p>
                 </div>
               ))}
             </div>
 
-            <Button href="/contact" size="lg">
-              Work with me
-              <ArrowRight size={16} />
-            </Button>
+            <div className="flex flex-wrap items-center gap-4 mt-8">
+              <Button href="/contact" size="lg">
+                Work with me
+                <ArrowRight size={16} />
+              </Button>
+              <a
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-slate-400 hover:text-white transition-colors"
+              >
+                or message me on WhatsApp →
+              </a>
+            </div>
           </AnimatedSection>
         </div>
       </div>
