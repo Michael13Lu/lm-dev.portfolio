@@ -4,11 +4,11 @@
 export const siteConfig = {
   name: "Michael Luboshenko",
   shortName: "Michael Lu",
-  title: "Michael Luboshenko — Full-Stack .NET, Angular & Dynamics 365 CRM Developer",
+  title: "Michael Luboshenko — Full-Stack Developer for SaaS, Web & Mobile Apps",
   description:
-    "Full-stack developer with 10+ years of experience: .NET Core and Angular web applications, Microsoft Dynamics 365 CRM customisation, integrations and reports, and cloud deployment on AWS. Remote, for companies worldwide.",
+    "Full-stack developer with 10+ years of experience building SaaS products, web and mobile apps, and internal business systems with .NET, Angular, Next.js, React Native, and AWS. Remote, for companies worldwide.",
   url: "https://lm-dev-portfolio.vercel.app",
-  tagline: "Web applications, CRM customisation and integrations for companies worldwide.",
+  tagline: "SaaS, web and mobile apps, built end to end for companies worldwide.",
   // Public contact email shown on the site and used by the contact form.
   // Leave empty to hide email links (the form then points visitors to LinkedIn).
   email: "",
@@ -28,6 +28,16 @@ export const siteConfig = {
   // SEO
   keywords: [
     "full-stack developer",
+    "SaaS developer",
+    "web app developer",
+    "mobile app developer",
+    "React Native developer",
+    "Next.js developer",
+    "MVP development",
+    "custom CRM development",
+    "CRM API integration",
+    "HubSpot integration",
+    "Salesforce integration",
     "freelance .NET developer",
     "ASP.NET Core developer",
     "Angular developer",

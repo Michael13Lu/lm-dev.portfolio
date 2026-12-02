@@ -18,7 +18,6 @@ export const projects: Project[] = [
       "Several years as a CRM developer at Microsoft Dynamics partners, delivering customisations for enterprise customers. Business rules were implemented as C# plugins and custom workflow activities, with JavaScript form logic on the client side. Data moved between CRM and surrounding systems through SSIS integration packages, and SSRS reports gave teams the operational views they needed. The work covered the full cycle: requirements with the customer, development, testing, and deployment between environments.",
     tags: ["Dynamics 365 CRM", "C# Plugins", "Workflows", "JavaScript", "SSIS", "SSRS", "SQL Server"],
     category: "crm",
-    featured: true,
   },
   {
     id: "enterprise-workflow-system",
@@ -132,6 +131,7 @@ export const projects: Project[] = [
       "A mobile calorie and nutrition tracker built with React Native and Expo, backed by Supabase (PostgreSQL, auth, storage).",
     tags: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL"],
     category: "mobile-app",
+    featured: true,
     githubUrl: `${GITHUB}/Caloria`,
   },
   {

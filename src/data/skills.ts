@@ -24,16 +24,6 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "Dynamics 365 CRM",
-    skills: [
-      { name: "Plugins (C#)", level: 5 },
-      { name: "Workflows & Actions", level: 5 },
-      { name: "Form Scripting (JS)", level: 4 },
-      { name: "SSIS Integrations", level: 4 },
-      { name: "SSRS Reports", level: 4 },
-    ],
-  },
-  {
     category: "Data",
     skills: [
       { name: "SQL Server / T-SQL", level: 5 },
@@ -54,42 +44,49 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "Also in my toolbox",
+    category: "Web & Mobile",
     skills: [
-      { name: "Node.js / Next.js", level: 3 },
+      { name: "Next.js / React", level: 4 },
+      { name: "Node.js", level: 3 },
+      { name: "React Native / Expo", level: 3 },
+      { name: "Supabase", level: 3 },
+      { name: "Chrome Extensions", level: 3 },
+    ],
+  },
+  {
+    category: "AI & Automation",
+    skills: [
       { name: "Python", level: 3 },
-      { name: "React Native", level: 3 },
       { name: "LLM Integrations", level: 3 },
+      { name: "LangChain", level: 3 },
       { name: "Workflow Automation", level: 4 },
     ],
   },
   {
-    category: "Cloud & DevOps",
+    category: "Dynamics 365 CRM",
     skills: [
-      { name: "AWS", level: 3 },
-      { name: "Cloud Infrastructure", level: 3 },
-      { name: "CI/CD Pipelines", level: 3 },
-      { name: "Docker", level: 3 },
-      { name: "Linux Servers", level: 3 },
-      { name: "Production Deployments", level: 4 },
+      { name: "Plugins (C#)", level: 5 },
+      { name: "Workflows & Actions", level: 5 },
+      { name: "Form Scripting (JS)", level: 4 },
+      { name: "SSIS Integrations", level: 4 },
+      { name: "SSRS Reports", level: 4 },
     ],
   },
   {
-    category: "Tools",
+    category: "Cloud & Tools",
     skills: [
+      { name: "AWS", level: 3 },
+      { name: "Vercel / Railway", level: 4 },
+      { name: "CI/CD Pipelines", level: 3 },
+      { name: "Docker", level: 3 },
+      { name: "Linux Servers", level: 3 },
       { name: "Git & GitHub", level: 5 },
       { name: "Postman", level: 5 },
-      { name: "Vercel", level: 4 },
-      { name: "Debugging", level: 5 },
-      { name: "System Integration", level: 4 },
     ],
   },
 ];
 
 export const techStack = [
-  "Dynamics 365 CRM",
-  "SSIS",
-  "SSRS",
   "Angular",
   "TypeScript",
   "ASP.NET Core",
@@ -104,7 +101,9 @@ export const techStack = [
   "AWS",
   "Node.js",
   "Next.js",
+  "React Native",
   "Python",
+  "Dynamics 365 CRM",
   "Docker",
   "CI/CD",
   "Git",

@@ -12,8 +12,8 @@ export function ProjectsSection() {
         <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <SectionHeading
             eyebrow="Work"
-            title="CRM, business systems, and open source"
-            description="Professional work under NDA, described in general terms, and public projects with live demos and code."
+            title="SaaS, mobile, and business systems"
+            description="Products with live demos and code, plus professional work under NDA described in general terms."
             align="left"
           />
           <Button href="/projects" variant="secondary" className="shrink-0">

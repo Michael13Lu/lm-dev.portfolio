@@ -10,7 +10,7 @@ import { CTASection } from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Professional work in Dynamics 365 CRM, .NET and Angular business systems, plus open-source projects on GitHub — CRM, e-commerce, mobile, browser extension, and AI tools.",
+    "SaaS, web, mobile, browser extension, and AI projects with code on GitHub, plus professional work on .NET and Angular business systems and Dynamics 365 CRM.",
 };
 
 function ProjectCard({ project }: { project: Project }) {
@@ -99,11 +99,30 @@ export default function ProjectsPage() {
             Selected work
           </h1>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Business systems and CRM work from 10+ years in industry, plus projects you can open,
-            run, and read the code of.
+            Products you can open and read the code of, plus business systems from 10+ years in
+            industry.
           </p>
         </AnimatedSection>
       </div>
+
+      <section className="py-14 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="mb-8">
+            <h2 className="text-2xl font-bold text-white tracking-tight mb-2">Products &amp; open source</h2>
+            <p className="text-slate-400 text-sm max-w-2xl">
+              SaaS, mobile, browser extension, and AI projects I built end to end — open the
+              demo or read the code on GitHub.
+            </p>
+          </AnimatedSection>
+          <StaggerContainer className="grid md:grid-cols-2 gap-6">
+            {openSourceProjects.map((project) => (
+              <StaggerItem key={project.id}>
+                <ProjectCard project={project} />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
 
       <section className="py-14 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -116,25 +135,6 @@ export default function ProjectsPage() {
           </AnimatedSection>
           <StaggerContainer className="grid md:grid-cols-2 gap-6">
             {professionalProjects.map((project) => (
-              <StaggerItem key={project.id}>
-                <ProjectCard project={project} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section className="py-14 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="mb-8">
-            <h2 className="text-2xl font-bold text-white tracking-tight mb-2">Open source</h2>
-            <p className="text-slate-400 text-sm max-w-2xl">
-              Public projects on GitHub — Next.js, Node.js tooling, React Native, Python, and
-              PostgreSQL alongside my core .NET and Angular stack.
-            </p>
-          </AnimatedSection>
-          <StaggerContainer className="grid md:grid-cols-2 gap-6">
-            {openSourceProjects.map((project) => (
               <StaggerItem key={project.id}>
                 <ProjectCard project={project} />
               </StaggerItem>

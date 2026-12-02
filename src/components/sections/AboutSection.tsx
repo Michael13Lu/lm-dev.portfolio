@@ -39,7 +39,7 @@ export function AboutSection() {
                     <span className="text-3xl font-bold text-indigo-400">ML</span>
                   </div>
                   <p className="text-slate-400 text-sm">Michael Luboshenko</p>
-                  <p className="text-slate-600 text-xs mt-1">Full-Stack & CRM Developer · Holon, Israel</p>
+                  <p className="text-slate-600 text-xs mt-1">Full-Stack Developer · Holon, Israel</p>
                 </div>
 
                 {/* Floating stat cards */}
@@ -72,14 +72,16 @@ export function AboutSection() {
                 organisation running.
               </p>
               <p>
-                Before that I spent several years as a Microsoft Dynamics CRM developer at
-                Dynamics partners: C# plugins, workflows, form scripting, SSIS integrations, and
-                SSRS reports for enterprise customers.
+                My core stack is Angular and ASP.NET Core with C# on SQL Server. In my own products
+                I build with Next.js and Node.js, React Native for mobile, PostgreSQL, Python, and
+                AWS — a SaaS CRM, a mobile calorie tracker, a Chrome extension, and AI tools, all
+                with code on GitHub.
               </p>
               <p>
-                My core stack is Angular on the frontend and ASP.NET Core with C# on the backend,
-                on SQL Server. In my own projects I also work with Node.js and Next.js, Python,
-                PostgreSQL, and AWS — you can see the code on GitHub.
+                CRM is a long-standing area for me: several years as a Microsoft Dynamics CRM
+                developer for enterprise customers, and now my own SaaS CRM. Whether you need a
+                CRM built from scratch, or HubSpot, Salesforce, Zoho, or Dynamics connected to the
+                rest of your systems, I can help.
               </p>
               <p>
                 I take on remote projects for companies worldwide and work in English, Hebrew, and

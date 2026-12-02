@@ -6,7 +6,7 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Web applications, admin dashboards, API integrations, process automation, AI solutions, and internal tools — built for businesses that need reliable software.",
+    "SaaS and web applications, mobile apps, internal systems, API integrations, automation, and Dynamics 365 CRM — built end to end, remotely.",
 };
 
 export default function ServicesPage() {

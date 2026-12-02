@@ -2,53 +2,52 @@ import type { Service } from "@/types";
 
 export const services: Service[] = [
   {
-    id: "dynamics-crm",
-    icon: "Users",
-    title: "Dynamics 365 CRM Customisation & Integration",
+    id: "saas-web-apps",
+    icon: "Rocket",
+    title: "SaaS & Web Applications",
     description:
-      "Microsoft Dynamics 365 / Dynamics CRM development — business logic in plugins and workflows, integrations with your other systems, and the reports your teams need.",
+      "From idea to a deployed product: a modern front end, a solid API, a database, authentication, and roles — built to grow with your users.",
     highlights: [
-      "C# plugins and custom workflow activities",
-      "JavaScript form logic, ribbon and UI customisation",
-      "SSIS packages for data migration and integrations",
-      "SSRS and operational reports",
-      "Requirements, development, and deployment between environments",
+      "MVPs and full products with Next.js, Angular, or React",
+      "ASP.NET Core or Node.js APIs with PostgreSQL or SQL Server",
+      "Authentication, roles, and multi-user permissions",
+      "Dashboards, admin panels, and reporting",
+      "Deployment with CI/CD on AWS, Vercel, or Railway",
+    ],
+  },
+  {
+    id: "mobile-apps",
+    icon: "Smartphone",
+    title: "Mobile Apps",
+    description:
+      "Cross-platform iOS and Android apps with React Native and Expo, sharing a backend with your web product.",
+    highlights: [
+      "React Native + Expo, one codebase for iOS and Android",
+      "Supabase or a custom API backend",
+      "Auth, data sync, and offline-friendly storage",
+      "Shared business logic and API with the web app",
     ],
   },
   {
     id: "internal-systems",
     icon: "LayoutDashboard",
-    title: "Internal Business Systems & Admin Panels",
+    title: "Internal Systems & Dashboards",
     description:
-      "Custom back-office platforms that give your team full control over business data, users, and operations — built to your exact process, not a generic template.",
+      "Back-office platforms, admin panels, and KPI dashboards built around how your team actually works — not a generic template.",
     highlights: [
       "Multi-role admin panels with tailored views per user type",
-      "Entity management with filtering, pagination, and bulk actions",
       "Role and permission-based access control (JWT, RBAC) with activity logging",
+      "Filterable data grids with export to CSV/Excel",
+      "KPI dashboards and trend charts per organizational role",
       "Configurable workflows for business-specific processes",
-      "Designed for daily use by operations teams, not just IT",
-    ],
-  },
-  {
-    id: "dashboards",
-    icon: "BarChart3",
-    title: "Dashboards & Business Reporting",
-    description:
-      "Operational dashboards and reporting tools that surface the data your teams actually need — filtered by role, exportable, and connected directly to your live business data.",
-    highlights: [
-      "KPI dashboards tailored per organizational role",
-      "Filterable, sortable data grids with export to CSV/Excel",
-      "Trend charts, summaries, and drill-down views",
-      "Real-time or scheduled data refresh via REST API",
-      "Role-based data visibility — each user sees their slice",
     ],
   },
   {
     id: "api-backend",
     icon: "Plug",
-    title: "APIs, Backend & Cloud Deployment",
+    title: "APIs, Integrations & Cloud",
     description:
-      "Structured APIs and backend services with ASP.NET Core or Node.js, on SQL Server or PostgreSQL — deployed to AWS or another cloud with a repeatable pipeline.",
+      "Structured APIs and integrations that connect your systems, deployed to the cloud with a repeatable pipeline.",
     highlights: [
       "RESTful API design with DTOs and layered architecture",
       "Third-party system integrations and data sync",
@@ -58,31 +57,30 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "automation",
+    id: "automation-ai",
     icon: "Zap",
-    title: "Business Process Automation",
+    title: "Automation & AI Features",
     description:
-      "Automation of repetitive, manual business processes — so your team spends time on decisions, not data entry. Approval flows, registration pipelines, assignment logic, and more.",
+      "Automation of repetitive processes and practical AI features inside your product — fewer manual steps, not technology demos.",
     highlights: [
-      "Automated approval and escalation workflows",
-      "Data processing pipelines between internal and external systems",
-      "Scheduled reporting and notification jobs",
-      "Assignment logic and routing rules based on business criteria",
-      "Reduction of manual steps in recurring operational tasks",
+      "Automated approval, sync, and reporting workflows",
+      "LLM integration for summarisation and data extraction",
+      "AI assistants that respect your access control model",
+      "Scheduled jobs and notifications",
     ],
   },
   {
-    id: "ai-tools",
-    icon: "Brain",
-    title: "AI-Assisted Internal Tools",
+    id: "dynamics-crm",
+    icon: "Users",
+    title: "CRM Systems",
     description:
-      "Practical AI integration inside your existing business systems — focused on reducing manual knowledge work, not technology demonstrations. Internal assistants, document processing, and workflow support.",
+      "A custom CRM built around your sales process, or the CRM you already use — HubSpot, Salesforce, Zoho, Dynamics 365, or another — connected to the rest of your business.",
     highlights: [
-      "LLM integration for document summarization and extraction",
-      "AI-assisted triage and routing in operational workflows",
-      "Internal assistants that work within your access control model",
-      "Structured data extraction from unstructured inputs",
-      "AI features built into existing platforms, not standalone toys",
+      "Custom CRM: leads, deal pipeline, tasks, roles, and dashboards",
+      "API integrations between your CRM and your website, product, and other tools",
+      "Data migration from spreadsheets or an old CRM",
+      "Microsoft Dynamics 365 in depth: C# plugins, workflows, form logic",
+      "Reports and automated data flows",
     ],
   },
 ];

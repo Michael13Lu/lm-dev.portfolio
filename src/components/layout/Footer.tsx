@@ -21,8 +21,8 @@ export function Footer() {
               <span className="text-indigo-400"> /&gt;</span>
             </Link>
             <p className="mt-3 text-sm text-slate-500 leading-relaxed max-w-xs">
-              Full-stack .NET and Angular developer and Dynamics 365 CRM specialist. Remote
-              projects for companies worldwide.
+              Full-stack developer for SaaS, web and mobile apps. Remote projects for companies
+              worldwide.
             </p>
             {/* Social icons */}
             <div className="flex gap-3 mt-5">
