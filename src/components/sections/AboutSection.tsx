@@ -39,6 +39,8 @@ const stats = [
 
 // Path in /public to the portrait, or null to show the monogram card instead.
 const PORTRAIT: string | null = null;
+// Small round photo next to the name (used when there is no large portrait); null = "ML" monogram.
+const AVATAR: string | null = "/michael-avatar.jpg";
 
 export function AboutSection() {
   return (
@@ -76,11 +78,23 @@ export function AboutSection() {
                     />
                   )}
                   <div className="relative flex items-center gap-4">
-                    {!PORTRAIT && (
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-900/50 flex items-center justify-center shrink-0">
-                        <span className="text-2xl font-extrabold text-white tracking-tight">ML</span>
-                      </div>
-                    )}
+                    {!PORTRAIT &&
+                      (AVATAR ? (
+                        <div className="relative w-20 h-20 shrink-0 rounded-full p-[2px] bg-gradient-to-br from-indigo-400 to-violet-500 shadow-lg shadow-indigo-900/50">
+                          <Image
+                            src={AVATAR}
+                            alt="Michael Luboshenko"
+                            width={160}
+                            height={160}
+                            className="w-full h-full rounded-full object-cover"
+                            priority
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-900/50 flex items-center justify-center shrink-0">
+                          <span className="text-2xl font-extrabold text-white tracking-tight">ML</span>
+                        </div>
+                      ))}
                     <div className="min-w-0">
                       <p className="text-xl font-semibold text-white tracking-tight">{siteConfig.name}</p>
                       <p className="text-sm text-indigo-300 mt-0.5">
