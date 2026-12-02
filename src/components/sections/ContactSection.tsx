@@ -109,6 +109,18 @@ export function ContactSection() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+      // WhatsApp copy for the owner; best effort, the email above is the record.
+      fetch("/api/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          budget,
+          message: form.message,
+        }),
+        keepalive: true,
+      }).catch(() => {});
       setStatus("sent");
       setForm(initialForm);
     } catch {
